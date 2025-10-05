@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  passenger_service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: passenger_service
+    ports:
+      - "9090:9090"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: transport
+    networks:
+      - transport_net
+
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: transport
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - transport_net
+
+volumes:
+  db_data:
+
+networks:
+  transport_net:
+    driver: bridge

@@ -1,0 +1,12 @@
+# Ignore build outputs
+passenger_service/target/
+db_data/
+*.log
+
+# Ignore Docker local stuff
+*.tmp
+*.bak
+
+# Ignore system files
+.DS_Store
+Thumbs.db
